@@ -1,0 +1,49 @@
+[package]
+name = "signal-generator"
+version = "0.1.0"
+edition = "2021"
+authors = ["Terry Joel Casani Valencia"]
+description = "High-performance synthetic signal and waveform generator in Rust: sine, square, triangle, sawtooth, chirp, and noise for audio DSP and SDR"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/tcasaniv/signal-generator-rs"
+homepage = "https://github.com/tcasaniv/signal-generator-rs"
+documentation = "https://docs.rs/signal-generator"
+readme = "README.md"
+keywords = ["signal-generator", "dsp", "sdr", "waveform", "audio"]
+categories = ["multimedia::encoding", "science"]
+exclude = [
+    "/.github",
+    "/dist",
+    "*.wav",
+    "*.raw",
+    "*.bin",
+    "*.iq"
+]
+
+[lib]
+name = "signal_generator"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "signal-gen-cli"
+path = "src/main.rs"
+
+[features]
+default = []
+wasm = ["wasm-bindgen"]
+
+[dependencies]
+hound = "3.5"
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"], optional = true }
+wasm-bindgen = { version = "0.2", optional = true }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
